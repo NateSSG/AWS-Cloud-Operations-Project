@@ -1,16 +1,5 @@
 # Automated Intrusion Detection System | Nathaniel Ssendagire 11.05.2026
 
-```mermaid
-flowchart LR
-    A["Attacker SSH Brute-Force"] -->|"Port 22"| B("EC2 Victim Server\nAL2023 + rsyslog")
-    B -->|"/var/log/secure"| C["CloudWatch Agent"]
-    C -->|"Filter: Invalid user"| D{"CloudWatch Alarm\n3+ fails / 60s"}
-    D -->|"IN ALARM"| E["SNS Topic\nSecurityAlerts"]
-    E -->|"Email"| F["SecOps Admin"]
-    E -->|"Trigger"| G["AWS Lambda\nautoblocker.py"]
-    G -->|"DENY Rule #50"| H["VPC Network ACL"]
-    H -.->|"Drops Traffic"| A
-```
 ## Phase 1: Victim Web Server Deployment 
 
 ## 1. Introduction & Goal
